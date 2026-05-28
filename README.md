@@ -51,7 +51,7 @@ Al finalizar el laboratorio, el alumno habrá implementado:
 | Restricción | Detalle |
 |---|---|
 | Región | Solo `us-east-1` o `us-west-2`. Este laboratorio usa `us-east-1` |
-| Tipos de instancia | Se usará `t2.micro` |
+| Tipos de instancia | Se usará `t3.small` |
 | IAM | No se pueden crear usuarios ni roles. Usar `LabRole` / `LabInstanceProfile` |
 | IP pública | Cambia al reiniciar la instancia. Actualizar en Postman al inicio de cada sesión |
 | Costo | Detener la instancia al finalizar la sesión para preservar créditos |
@@ -134,7 +134,7 @@ graph TB
         subgraph VPC["VPC: 10.0.0.0/16"]
             subgraph PublicSubnet["Subred Pública — 10.0.1.0/24"]
                 SG["🔒 Security Group\nTCP 3000 desde 0.0.0.0/0\nTCP 22 desde tu IP\n3306 ❌ cerrado a internet"]
-                subgraph EC2["🖥️ EC2 t2.micro — IP pública dinámica"]
+                subgraph EC2["🖥️ EC2 t3.small — IP pública dinámica"]
                     subgraph DockerNet["🐳 Red Docker interna"]
                         API["Contenedor API\nNode.js :3000"]
                         DB["Contenedor MySQL\n:3306 solo interno"]
@@ -255,7 +255,7 @@ graph TB
 |---|---|
 | Name | `ec2-lab` |
 | AMI | Amazon Linux 2023 AMI |
-| Instance type | `t2.micro` |
+| Instance type | `t3.small` |
 | Key pair | `vockey` |
 
 3. En **Network settings → Edit**:
@@ -322,7 +322,7 @@ docker run -d \
   --name db \
   --network red-seguros \
   --restart unless-stopped \
-  -e MYSQL_ROOT_PASSWORD=Lab2024Secure! \
+  -e MYSQL_ROOT_PASSWORD=Lab2026Secure! \
   -e MYSQL_DATABASE=seguros_db \
   -e MYSQL_USER=api_user \
   -e MYSQL_PASSWORD=DBPASS2026! \
@@ -509,7 +509,7 @@ docker run -d \
   --network red-seguros \
   --restart unless-stopped \
   -p 3000:3000 \
-  -e API_KEY="clave-secreta-lab-2024" \
+  -e API_KEY="clave-secreta-lab-2026" \
   -e DB_HOST="db" \
   -e DB_USER="api_user" \
   -e DB_PASS="DBPASS2026!" \
@@ -556,7 +556,7 @@ Crear una nueva colección `MOD6-LAB3` con variables:
 | Variable | Valor |
 |---|---|
 | `base_url` | `http://<IP_PUBLICA_EC2>:3000` |
-| `api_key` | `clave-secreta-lab-2024` |
+| `api_key` | `clave-secreta-lab-2026` |
 
 ---
 
